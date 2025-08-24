@@ -18,6 +18,14 @@ author = "agent"
 task = "workflow.run"
 args = "Fleet Optimization Server"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "QAOA Path Planning"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "QAOA Demo"
+
 [[workflows.workflow]]
 name = "Fleet Optimization Server"
 author = "agent"
@@ -29,3 +37,29 @@ waitForPort = 5000
 
 [workflows.workflow.metadata]
 outputType = "webview"
+
+[[workflows.workflow]]
+name = "QAOA Path Planning"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "QAOA Demo"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python demo.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
