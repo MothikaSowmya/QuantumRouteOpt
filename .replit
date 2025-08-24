@@ -16,27 +16,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Fleet Optimization Server"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
 args = "QAOA Path Planning"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
 args = "QAOA Demo"
 
-[[workflows.workflow]]
-name = "Fleet Optimization Server"
-author = "agent"
-
 [[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "pip install streamlit pandas numpy matplotlib plotly networkx scikit-learn && streamlit run app.py --server.port 5000 --server.address 0.0.0.0"
-waitForPort = 5000
-
-[workflows.workflow.metadata]
-outputType = "webview"
+task = "workflow.run"
+args = "Quantum Web Interface"
 
 [[workflows.workflow]]
 name = "QAOA Path Planning"
@@ -59,6 +47,18 @@ args = "python demo.py"
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow]]
+name = "Quantum Web Interface"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "streamlit run quantum_web.py --server.port 5000 --server.address 0.0.0.0"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
 
 [[ports]]
 localPort = 5000
